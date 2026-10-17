@@ -1,3 +1,4 @@
+import './menu.js';
 const root = document.documentElement;
 document.getElementById('theme-toggle')?.addEventListener('click', () => {
   const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';

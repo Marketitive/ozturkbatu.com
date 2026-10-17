@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { annotate } from 'rough-notation';
 import { drawSignature } from './signature.js';
+import './menu.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -280,12 +281,39 @@ mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
   });
 });
 
-/* Mobile and reduced motion: simple fade-in per project */
-mm.add('(max-width: 768px), (prefers-reduced-motion: reduce)', () => {
-  if (reduced) return;
-  gsap.utils.toArray('.project').forEach((p) => {
-    gsap.from(p, { autoAlpha: 0, y: 40, duration: 0.7, scrollTrigger: { trigger: p, start: 'top 85%', once: true } });
+/* Mobile: same pinned stack, polaroid above its text */
+mm.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+  const stage = document.getElementById('stage');
+  const projects = gsap.utils.toArray('.project');
+  if (!stage || !projects.length) return;
+  stage.classList.add('m-stack');
+  document.getElementById('projects').classList.add('m-pinned');
+
+  projects.forEach((p, i) => {
+    gsap.set(p.querySelector('.polaroid'), { zIndex: i + 1 });
+    if (i === 0) return;
+    gsap.set(p.querySelector('.polaroid'), { autoAlpha: 0, y: '50vh', rotation: (i % 2 ? 1 : -1) * 14, scale: 1.1 });
+    gsap.set([p.querySelector('.txt-l'), p.querySelector('.txt-r')], { autoAlpha: 0, y: 20 });
   });
+
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: document.getElementById('projects'), start: 'top top', end: `+=${projects.length * 80}%`, pin: true, scrub: 0.6, anticipatePin: 1 },
+  });
+  projects.forEach((p, i) => {
+    const pol = p.querySelector('.polaroid');
+    const texts = [p.querySelector('.txt-l'), p.querySelector('.txt-r')];
+    const rot = parseFloat(getComputedStyle(pol).getPropertyValue('--rot')) || 0;
+    if (i === 0) { tl.to({}, { duration: 0.8 }); return; }
+    const prev = projects[i - 1];
+    tl.to([prev.querySelector('.txt-l'), prev.querySelector('.txt-r')], { autoAlpha: 0, y: -20, duration: 0.4 }, '>');
+    tl.to(pol, { autoAlpha: 1, y: 0, rotation: rot, scale: 1, duration: 1, ease: 'power3.out' }, '>-0.1')
+      .to(texts, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1 }, '<0.3')
+      .to({}, { duration: 0.8 });
+  });
+  return () => {
+    stage.classList.remove('m-stack');
+    document.getElementById('projects').classList.remove('m-pinned');
+  };
 });
 
 /* About lands on the personal story; the nav link goes there instead of the top of the pinned section */
