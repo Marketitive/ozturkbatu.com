@@ -112,11 +112,17 @@ const groupLines = (words) => {
   return lines;
 };
 
+/* Centred text (mobile): keep the correction's space reserved and reveal it with a clip, so growing it never re-centres the line */
+const centredText = () => window.matchMedia('(max-width: 768px)').matches;
+
 function collapseFixes(list) {
+  const reserve = centredText();
   list.filter((i) => i.fix).forEach((i) => {
     i.fixW = i.fix.scrollWidth;
     i.fixM = parseFloat(getComputedStyle(i.fix).marginLeft);
-    gsap.set(i.fix, { maxWidth: 0, marginLeft: 0 });
+    i.fixReserve = reserve;
+    if (reserve) gsap.set(i.fix, { clipPath: 'inset(0 100% 0 0)' });
+    else gsap.set(i.fix, { maxWidth: 0, marginLeft: 0 });
   });
 }
 
@@ -127,7 +133,7 @@ function addAnnotation(tl, i, drawDur) {
     gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
     tl.to(path, { strokeDashoffset: 0, duration: drawDur / paths.length + 0.1 });
   });
-  if (i.fix) tl.to(i.fix, { maxWidth: i.fixW, marginLeft: i.fixM, duration: 0.6 });
+  if (i.fix) tl.to(i.fix, i.fixReserve ? { clipPath: 'inset(0 0% 0 0)', duration: 0.6 } : { maxWidth: i.fixW, marginLeft: i.fixM, duration: 0.6 });
 }
 
 let heroCtx = null;
@@ -185,12 +191,12 @@ function buildAbout() {
       const words = [...par.querySelectorAll('.w')];
       const lines = groupLines(words);
       const anns = items.filter((i) => par.contains(i.el));
-      gsap.set(words, { opacity: 0, y: 10 });
+      gsap.set(words, { opacity: 0, top: 10 });
 
       if (sceneIdx === 0) tl.set(par, { opacity: 1 });
       else tl.to(par, { opacity: 1, duration: 0.25 });
       lines.forEach((line, lineIdx) => {
-        tl.to(line, { opacity: 1, y: 0, duration: 0.5, stagger: 0.5 / Math.max(line.length, 1) });
+        tl.to(line, { opacity: 1, top: 0, duration: 0.5, stagger: 0.5 / Math.max(line.length, 1) });
         anns.filter((i) => !i.done && [...i.el.querySelectorAll('.w')].pop() && line.includes([...i.el.querySelectorAll('.w')].pop())).forEach((i) => {
           i.done = true;
           addAnnotation(tl, i, 0.55);

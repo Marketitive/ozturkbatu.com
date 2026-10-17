@@ -102,7 +102,7 @@ img { max-width: 100%; display: block; }
 .about-pinned .about { padding: 0; }
 .about-pinned .about-stage { height: 100svh; display: grid; place-items: center; padding-top: 3.5rem; box-sizing: border-box; }
 .about-pinned .para { grid-area: 1 / 1; margin: 0; width: 100%; }
-.w { display: inline-block; }
+.w { display: inline; position: relative; white-space: nowrap; }
 .ann { position: relative; display: inline; }
 del { text-decoration: none; }
 html:not(.js) del { text-decoration: line-through; }
@@ -258,13 +258,13 @@ ins.fix {
   /* projects: pinned stack, polaroid above its text */
   .projects.m-pinned { min-height: 100svh; padding: 4.5rem 0 1rem; display: flex; flex-direction: column; box-sizing: border-box; }
   .projects.m-pinned .wrap { width: calc(100% - 2rem); flex: 1; display: flex; flex-direction: column; }
-  .projects.m-pinned h2.section-title { margin: 0 0 0.8rem; font-size: 2rem; }
+  .projects.m-pinned h2.section-title { margin: 0 0 2.2rem; font-size: 2rem; }
   .stage { display: block; min-height: 0; padding: 0; }
   .stage.m-stack { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; align-content: start; }
   .project { display: block; margin-bottom: 4rem; text-align: center; }
   .stage.m-stack .project { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; align-items: center; }
-  .stage.m-stack .polaroid { order: 1; width: min(70vw, 300px); }
-  .stage.m-stack .txt-l { order: 2; margin-top: 0.9rem; width: 100%; }
+  .stage.m-stack .polaroid { order: 1; width: min(70vw, 300px, 38svh); }
+  .stage.m-stack .txt-l { order: 2; margin-top: 2.4rem; width: 100%; }
   .stage.m-stack .txt-r { order: 3; width: 100%; }
   .stage.m-stack .txt-l h3 { display: none; }
   .project .txt-l, .project .txt-r { text-align: center; margin-top: 0.6rem; }
