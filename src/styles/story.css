@@ -25,7 +25,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -246,8 +246,10 @@ ins.fix {
   /* type */
   .hero h1, .hero .role { font-size: clamp(2.4rem, 11vw, 3.2rem); }
   .hero-lines { margin-top: 2rem; }
-  .hero-line { font-size: 1.45rem; text-align: center; }
-  .para { font-size: 1.75rem; line-height: 1.4; text-align: center; }
+  .hero-line { font-size: 1.3rem; text-align: center; text-wrap: balance; }
+  .para { font-size: 1.55rem; line-height: 1.4; text-align: center; text-wrap: balance; }
+  /* inline (not inline-block) so Safari keeps the correction on the baseline of the struck word */
+  ins.fix { display: inline; overflow: visible; padding: 0; margin-block: 0; white-space: normal; }
   .about-pinned .about-stage { width: calc(100% - 2rem); }
   .projects h2.section-title, .contact h2.section-title, .blog h2.section-title { text-align: center; font-size: 2.4rem; }
   .blog .all-posts { display: block; text-align: center; }
@@ -268,7 +270,7 @@ ins.fix {
   .stage.m-stack .txt-r { order: 3; width: 100%; }
   .stage.m-stack .txt-l h3 { display: none; }
   .project .txt-l, .project .txt-r { text-align: center; margin-top: 0.6rem; }
-  .project p { font-size: 1.05rem; line-height: 1.45; margin: 0 0 0.6rem; }
+  .project p { font-size: 0.98rem; line-height: 1.45; margin: 0 0 0.6rem; }
   .project .stack, .project .txt-l .stack { justify-content: center; }
   .project .polaroid { width: min(78%, 340px); margin-inline: auto; }
 

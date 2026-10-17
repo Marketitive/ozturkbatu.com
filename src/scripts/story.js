@@ -121,7 +121,7 @@ function collapseFixes(list) {
     i.fixW = i.fix.scrollWidth;
     i.fixM = parseFloat(getComputedStyle(i.fix).marginLeft);
     i.fixReserve = reserve;
-    if (reserve) gsap.set(i.fix, { clipPath: 'inset(0 100% 0 0)' });
+    if (reserve) gsap.set(i.fix, { clipPath: 'inset(-0.3em 100% -0.3em 0)' });
     else gsap.set(i.fix, { maxWidth: 0, marginLeft: 0 });
   });
 }
@@ -133,7 +133,7 @@ function addAnnotation(tl, i, drawDur) {
     gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
     tl.to(path, { strokeDashoffset: 0, duration: drawDur / paths.length + 0.1 });
   });
-  if (i.fix) tl.to(i.fix, i.fixReserve ? { clipPath: 'inset(0 0% 0 0)', duration: 0.6 } : { maxWidth: i.fixW, marginLeft: i.fixM, duration: 0.6 });
+  if (i.fix) tl.to(i.fix, i.fixReserve ? { clipPath: 'inset(-0.3em 0% -0.3em 0)', duration: 0.6 } : { maxWidth: i.fixW, marginLeft: i.fixM, duration: 0.6 });
 }
 
 let heroCtx = null;
