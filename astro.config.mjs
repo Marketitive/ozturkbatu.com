@@ -23,7 +23,7 @@ export default defineConfig({
     }),
     mdx(),
     react(),
-    sitemap(),
+    sitemap({ filter: (page) => !page.includes('/resources') }),
   ],
 
   vite: {

@@ -32,6 +32,7 @@ const canonical = new URL(Astro.url.pathname, 'https://www.ozturkbatu.com').href
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
+    <slot name="head" />
     <script is:inline>
       document.documentElement.classList.add('js');
       try {

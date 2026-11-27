@@ -3,7 +3,7 @@ interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const p = home ? '' : '/';
 const links = [
-  ['About', `${p}#about`], ['Projects', `${p}#projects`], ['Blog', '/blog'], ['Contact', `${p}#contact`],
+  ['About', `${p}#about`], ['Projects', `${p}#projects`], ['Blog', '/blog'], ['Resources', '/resources'], ['Contact', `${p}#contact`],
 ];
 ---
 <header class="site-header">
